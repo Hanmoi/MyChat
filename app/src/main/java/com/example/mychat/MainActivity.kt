@@ -83,7 +83,7 @@ class MainActivity : AppCompatActivity() {
 
         // RecyclerView 설정: stackFromEnd = true로 최신 메시지가 아래부터 자연스럽게 쌓이게 함
         adapter = ChatAdapter(currentUserId) { message ->
-            // 내가 보낸 메시지일 때만 삭제 확인 다이얼로그 표시
+            // [실습 2] 내가 보낸 메시지일 때만 삭제 확인 다이얼로그 표시
             if (message.senderId == currentUserId && message.id.isNotEmpty()) {
                 showDeleteMessageDialog(message)
             }
@@ -126,6 +126,7 @@ class MainActivity : AppCompatActivity() {
                 //mapNotNull: 문서 목록을 하나씩(doc) 꺼내서 중괄호 안의 코드로 변환한 뒤 새로운 리스트로 만듭니다.
                 // 이때 변환 결과가 null인 항목은 자동으로 버리고 유효한 값만 리스트에 담아주는 매우 편리한 Kotlin
                 val list = snapshots?.documents?.mapNotNull { doc ->
+                    // [실습 2] 메시지 문서 ID(doc.id)를 ChatMessage.id에 함께 저장
                     doc.toObject(ChatMessage::class.java)?.copy(id = doc.id)
                 } ?: emptyList()
 
@@ -180,7 +181,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * 내가 보낸 메시지를 삭제할지 확인하는 AlertDialog를 띄웁니다.
+     * [실습 2] 내가 보낸 메시지를 삭제할지 확인하는 AlertDialog를 띄웁니다.
      */
     private fun showDeleteMessageDialog(message: ChatMessage) {
         AlertDialog.Builder(this)

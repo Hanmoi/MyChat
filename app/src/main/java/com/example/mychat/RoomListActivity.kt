@@ -34,9 +34,9 @@ class RoomListActivity : AppCompatActivity() {
 
     // 실시간 리스너를 화면 종료 시 해제하기 위해 보관
     private var roomsListener: ListenerRegistration? = null
-    // Firestore에서 받아온 전체 채팅방 원본 목록 (검색 필터링용)
+    // [실습 3] Firestore에서 받아온 전체 채팅방 원본 목록 (검색 필터링용)
     private var allRooms: List<ChatRoom> = emptyList()
-    // 현재 입력된 채팅방 검색 키워드
+    // [실습 3] 현재 입력된 채팅방 검색 키워드
     private var searchKeyword: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -68,7 +68,7 @@ class RoomListActivity : AppCompatActivity() {
             ?: "사용자"
         val tvUser = findViewById<TextView>(R.id.tvUser)
         tvUser.text = displayName
-        // 닉네임 클릭 시 닉네임 변경 다이얼로그 표시
+        // [실습 1] 닉네임 클릭 시 닉네임 변경 다이얼로그 표시
         tvUser.setOnClickListener { showChangeNicknameDialog(tvUser) }
 
         // 로그아웃 버튼 클릭 시 Firebase 세션 종료 후 로그인 화면으로 이동
@@ -77,7 +77,7 @@ class RoomListActivity : AppCompatActivity() {
             goToLogin()
         }
 
-        // 채팅방 검색창 입력 변화 감지 -> 실시간 필터링 적용
+        // [실습 3] 채팅방 검색창 입력 변화 감지 -> 실시간 필터링 적용
         findViewById<EditText>(R.id.etSearchRoom).addTextChangedListener { editable ->
             searchKeyword = editable?.toString()?.trim().orEmpty()
             applyRoomFilter()
@@ -136,13 +136,13 @@ class RoomListActivity : AppCompatActivity() {
                     )
                 } ?: emptyList()
 
-                allRooms = rooms   // 전체 채팅방 원본 목록 갱신
-                applyRoomFilter()  // 현재 검색어에 맞춰 필터링 후 화면 반영
+                allRooms = rooms   // [실습 3] 전체 채팅방 원본 목록 갱신
+                applyRoomFilter()  // [실습 3] 현재 검색어에 맞춰 필터링 후 화면 반영
             }
     }
 
     /**
-     * 전체 채팅방 목록(allRooms)에서 검색 키워드(searchKeyword)가 포함된 방만 추려 어댑터에 반영합니다.
+     * [실습 3] 전체 채팅방 목록(allRooms)에서 검색 키워드(searchKeyword)가 포함된 방만 추려 어댑터에 반영합니다.
      */
     private fun applyRoomFilter() {
         val filtered = if (searchKeyword.isEmpty()) {
@@ -158,7 +158,7 @@ class RoomListActivity : AppCompatActivity() {
     }
 
     /**
-     * 사용자 닉네임을 변경하는 AlertDialog를 띄우고, Firebase 프로필과 상단 tvUser를 즉시 갱신합니다.
+     * [실습 1] 사용자 닉네임을 변경하는 AlertDialog를 띄우고, Firebase 프로필과 상단 tvUser를 즉시 갱신합니다.
      */
     private fun showChangeNicknameDialog(tvUser: TextView) {
         val input = EditText(this).apply {

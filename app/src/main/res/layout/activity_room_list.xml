@@ -55,6 +55,7 @@
             android:textStyle="bold" />
     </LinearLayout>
 
+    <!-- [실습 3] 채팅방 검색 필터링용 EditText -->
     <EditText
         android:id="@+id/etSearchRoom"
         android:layout_width="0dp"

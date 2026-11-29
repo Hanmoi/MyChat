@@ -16,7 +16,7 @@ import java.util.Locale
  */
 class ChatAdapter(
     private val currentUserId: String,
-    private val onMessageLongClick: (ChatMessage) -> Unit
+    private val onMessageLongClick: (ChatMessage) -> Unit // [실습 2] 말풍선 길게 누르기 콜백
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     companion object {
@@ -87,7 +87,7 @@ class ChatAdapter(
             }
         }
 
-        // 말풍선 길게 누르기(LongClick) 이벤트 연결
+        // [실습 2] 말풍선 길게 누르기(LongClick) 이벤트 연결
         holder.itemView.setOnLongClickListener {
             onMessageLongClick(message)
             true
